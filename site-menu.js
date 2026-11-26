@@ -16,13 +16,13 @@
   var BRAND = "Nirvanam Studio";
 
   var MENU = [
-    { label: "Home", href: "index.html" },
+    { label: "Home", href: "/" },
     { label: "The Chettinad Collection", href: "shop.html" },
     { label: "Every piece plants trees", href: "shop.html#regeneration" },
-    { label: "How first refusal works", href: "index.html#join" },
+    { label: "How first refusal works", href: "/#join" },
     // Add your own pages or home page sections here, for example:
-    // { label: "About", href: "index.html#about" },
-    // { label: "Contact", href: "index.html#contact" },
+    // { label: "About", href: "/#about" },
+    // { label: "Contact", href: "/#contact" },
   ];
 
   var TAGLINE = "Chettinad, Tamil Nadu and Ceredigion, Wales";
