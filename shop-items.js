@@ -84,6 +84,14 @@ window.NIRVANAM_ITEMS = [
     photos: ["shop/images/tanjore/ganesha-consort-mouse.jpg"]
   },
   {
+    id: "tanjore-krishna-three-arches",
+    title: "Krishna Beneath Three Arches",
+    category: "Tanjore paintings",
+    subject: "Krishna",
+    description: "Krishna at ease in a pillared hall of patterned gold, brass lamps hanging to either side.",
+    photos: ["shop/images/tanjore/krishna-three-arches.jpg"]
+  },
+  {
     id: "tanjore-gajalakshmi-gold",
     title: "Gajalakshmi in Gold",
     category: "Tanjore paintings",
@@ -122,6 +130,14 @@ window.NIRVANAM_ITEMS = [
     subject: "Krishna",
     description: "Krishna stands with an arm around each companion, under a swagged green canopy.",
     photos: ["shop/images/tanjore/krishna-consorts.jpg"]
+  },
+  {
+    id: "tanjore-ganesha-amber",
+    title: "Ganesha in Amber",
+    category: "Tanjore paintings",
+    subject: "Ganesha",
+    description: "Golden-skinned Ganesha beneath green drapes, his foot resting beside a small blue mouse.",
+    photos: ["shop/images/tanjore/ganesha-amber.jpg"]
   },
   {
     id: "tanjore-saraswati",
@@ -164,6 +180,14 @@ window.NIRVANAM_ITEMS = [
     photos: ["shop/images/tanjore/ganesha-profile.jpg"]
   },
   {
+    id: "tanjore-markandeya",
+    title: "Shiva Rescues Markandeya",
+    category: "Tanjore paintings",
+    subject: "Shiva",
+    description: "The boy Markandeya clings to the lingam as Shiva springs out to stop Yama, lord of death, on his buffalo.",
+    photos: ["shop/images/tanjore/markandeya.jpg"]
+  },
+  {
     id: "tanjore-ganesha-lotus",
     title: "Ganesha on the Lotus",
     category: "Tanjore paintings",
@@ -202,6 +226,14 @@ window.NIRVANAM_ITEMS = [
     subject: "Krishna",
     description: "A lotus, two green parrots and a shared glance against bright vermilion.",
     photos: ["shop/images/tanjore/krishna-radha.jpg"]
+  },
+  {
+    id: "tanjore-gajalakshmi-midnight",
+    title: "Gajalakshmi on Midnight Blue",
+    category: "Tanjore paintings",
+    subject: "Lakshmi",
+    description: "Lakshmi in deep green, showering coins, with white elephants to either side and peacocks worked into the gold.",
+    photos: ["shop/images/tanjore/gajalakshmi-midnight.jpg"]
   },
   {
     id: "tanjore-krishna-standing",
@@ -244,6 +276,14 @@ window.NIRVANAM_ITEMS = [
     photos: ["shop/images/tanjore/krishna-blue-gold.jpg"]
   },
   {
+    id: "tanjore-krishna-parrot-lotus",
+    title: "Krishna with Parrot and Lotus",
+    category: "Tanjore paintings",
+    subject: "Krishna",
+    description: "Krishna reclines with a patterned gold butter pot, attended on both sides, children and calves below.",
+    photos: ["shop/images/tanjore/krishna-parrot-lotus.jpg"]
+  },
+  {
     id: "tanjore-gajalakshmi-rust",
     title: "Gajalakshmi in Russet",
     category: "Tanjore paintings",
@@ -282,6 +322,14 @@ window.NIRVANAM_ITEMS = [
     subject: "Ganesha",
     description: "Ganesha astride Mushika, his mouse, wearing its own gold necklaces and anklets.",
     photos: ["shop/images/tanjore/ganesha-mouse.jpg"]
+  },
+  {
+    id: "tanjore-ganesha-rose",
+    title: "Ganesha on Crimson",
+    category: "Tanjore paintings",
+    subject: "Ganesha",
+    description: "Rose-skinned Ganesha inside a gold halo, set against an open crimson ground.",
+    photos: ["shop/images/tanjore/ganesha-rose.jpg"]
   },
   {
     id: "tanjore-shiva-deer",
@@ -324,6 +372,14 @@ window.NIRVANAM_ITEMS = [
     photos: ["shop/images/tanjore/krishna-throne.jpg"]
   },
   {
+    id: "tanjore-saraswati-green",
+    title: "Saraswati in Green Silk",
+    category: "Tanjore paintings",
+    subject: "Other subjects",
+    description: "Saraswati plays her veena in deep green silk, seated on a pale lotus.",
+    photos: ["shop/images/tanjore/saraswati-green.jpg"]
+  },
+  {
     id: "tanjore-karpaga",
     title: "Ganesha in Temple Gold",
     category: "Tanjore paintings",
@@ -362,6 +418,14 @@ window.NIRVANAM_ITEMS = [
     subject: "Lakshmi",
     description: "A wide format: Lakshmi between two garland-bearing elephants, in a border of coloured stones.",
     photos: ["shop/images/tanjore/gajalakshmi-red.jpg"]
+  },
+  {
+    id: "tanjore-krishna-ember",
+    title: "Krishna Under an Ember Canopy",
+    category: "Tanjore paintings",
+    subject: "Krishna",
+    description: "Krishna stretched out beside his butter pot, a parrot and three companions keeping him company.",
+    photos: ["shop/images/tanjore/krishna-ember.jpg"]
   },
   {
     id: "tanjore-krishna-flute-grove",
