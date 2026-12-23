@@ -113,7 +113,7 @@
 
   function buildSpecs(item) {
     var specs = el("dl", { class: "specs" });
-    [["Period", item.period], ["Material", item.material], ["Size", item.dimensions], ["Condition", item.condition]]
+    [["Period", item.period], ["Material", item.material], ["Size", item.category === TANJORE ? "" : item.dimensions], ["Condition", item.condition]]
       .forEach(function (p) { if (p[1]) { specs.appendChild(el("dt", { text: p[0] })); specs.appendChild(el("dd", { text: p[1] })); } });
     return specs;
   }
@@ -217,14 +217,16 @@
     img.src = item.photos[0]; img.alt = item.title + ", Tanjore painting";
     txt.textContent = "";
     var btn = el("button", { type: "button", class: "btn", text: "Request a quote" });
-    [["Finish", "Gold paint as standard, or gold leaf at a premium"], ["Delivery", "8 to 12 weeks"]].forEach(function (p) {
+    [["Painting", item.dimensions || "24 × 18 in (61 × 46 cm)"], ["Framed", item.framed || "26.5 × 20.5 in (67 × 52 cm)"],
+      ["Frame", "Reclaimed teak, included"], ["Finish", "Gold paint as standard, or gold leaf at a premium"],
+      ["Delivery", "As soon as possible if in stock, otherwise 8 to 12 weeks"]].forEach(function (p) {
       specs.appendChild(el("dt", { text: p[0] })); specs.appendChild(el("dd", { text: p[1] }));
     });
     btn.addEventListener("click", function () { closeView(); openDialog(item); });
-    [el("p", { class: "cat", text: "Tanjore painting, made to order" }),
+    [el("p", { class: "cat", text: "Tanjore painting" }),
       el("h3", { id: "tv-title", text: item.title }),
       item.description ? el("p", { class: "desc", text: item.description }) : null,
-      specs, item.price ? buildPrice(item) : null, buildShare(item), btn
+      item.price ? buildPrice(item) : null, btn, specs, buildShare(item)
     ].forEach(function (n) { if (n) txt.appendChild(n); });
     if (tview.showModal) tview.showModal(); else tview.setAttribute("open", "");
     tview.scrollTop = 0;
@@ -323,7 +325,7 @@
         if (!out || !out.ok) throw new Error((out && out.error) || "failed");
         form.hidden = true; doneEl.hidden = false;
         $("done-text").textContent = "Thank you, " + name.split(" ")[0] + ". We will email " + email + (quote ? " with a quote for your painting." : " as soon as the " + current.title + " is ready to ship.");
-        if (quote) $("done-text").textContent += " Delivery takes 8 to 12 weeks.";
+        if (quote) $("done-text").textContent += " We will also tell you if it is in stock. If not, delivery takes 8 to 12 weeks.";
         form.reset();
         var leadData = { item_id: current.id, item_name: current.title, country: country, lead_id: leadId };
         if (window.nvAnalytics) window.nvAnalytics.event("generate_lead", leadData);

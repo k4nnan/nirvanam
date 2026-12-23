@@ -47,9 +47,11 @@ window.NIRVANAM_ITEMS = [
      Anything with category "Tanjore paintings" appears in its own gallery on the shop page.
      Every painting here is offered made to order: gold paint as standard, gold leaf at a
      premium, 8 to 12 weeks. Change that wording in shop.html (search "tanjore").
+       Size is 24 x 18 in, 26.5 x 20.5 in framed, unless a painting has its own
+       dimensions: "..." and framed: "..." lines.
        subject: which filter button it sits under, e.g. "Krishna".
      Add these lines to a painting as you confirm them:
-       period: "...",  dimensions: "H 00 x W 00 cm (framed)",  material: "...",  price: { gbp: 0, eur: 0, usd: 0 },
+       period: "...",  material: "...",  price: { gbp: 0, eur: 0, usd: 0 },
      Each photo has a small copy for the gallery with -sm before .jpg (name.jpg and name-sm.jpg). */
   {
     id: "tanjore-ganesha-throne",
