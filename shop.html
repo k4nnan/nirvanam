@@ -117,10 +117,35 @@
   .btn:hover { filter: brightness(1.08); }
   .btn[disabled] { opacity: .55; cursor: not-allowed; }
   .btn.ghost { background: none; color: var(--ink); border: 1px solid var(--line); }
-  .share { font-size: .82rem; color: var(--muted); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; align-self: flex-start; }
+  .share { font-family: inherit; font-size: .82rem; color: var(--muted); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; align-self: flex-start; }
   .empty { padding: 40px 0 70px; color: var(--muted); }
   .soon-box { margin: 30px 0 64px; padding: 30px 24px; background: var(--surface); border: 1px solid var(--line); border-top: 2px solid var(--ochre); border-radius: var(--radius); }
   .linkbtn { display: inline-block; width: auto; text-decoration: none; margin-top: 8px; }
+
+  /* Tanjore paintings gallery */
+  .tanjore { margin: 34px 0 10px; padding: 40px 0 0; border-top: 1px solid var(--line); scroll-margin-top: 50px; }
+  .tanjore-head { max-width: 700px; }
+  .tanjore-head h2 { font-family: var(--display); font-weight: 400; font-size: clamp(2.1rem, 6vw, 3.2rem); line-height: 1.05; margin: 0 0 14px; }
+  .tgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px 20px; padding: 24px 0 48px; }
+  @media (max-width: 960px) { .tgrid { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 680px) { .tgrid { grid-template-columns: repeat(2, 1fr); gap: 22px 12px; } }
+  .tcard { scroll-margin-top: 64px; }
+  .topen { font: inherit; color: inherit; text-align: left; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+  .topen .pic { display: block; position: relative; aspect-ratio: 4 / 5; background: #F3EEE2; border-radius: var(--radius); overflow: hidden; }
+  .topen img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+  .topen:hover img { transform: scale(1.03); }
+  .tname { display: block; font-family: var(--display); font-size: clamp(1.15rem, 3.6vw, 1.4rem); line-height: 1.15; margin-top: 11px; }
+  .tmeta { display: block; color: var(--muted); font-size: .84rem; margin-top: 3px; }
+  .tcard.is-linked .pic { outline: 2px solid var(--ochre); outline-offset: 3px; }
+  #tview { width: min(960px, calc(100vw - 24px)); max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); overflow: auto; }
+  .tv { display: grid; grid-template-columns: 1.1fr 1fr; }
+  .tv-pic { background: #F3EEE2; }
+  .tv-pic img { width: 100%; height: auto; aspect-ratio: 4 / 5; }
+  .tv-txt { padding: 56px 28px 28px; display: flex; flex-direction: column; gap: 10px; }
+  .tv-txt h3 { font-family: var(--display); font-weight: 400; font-size: 2rem; line-height: 1.1; margin: 0; }
+  .tv-x { position: absolute; right: 8px; top: 8px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--surface); color: var(--ink); font-size: 1.6rem; line-height: 1; cursor: pointer; z-index: 1; }
+  @media (max-width: 680px) { .tv { grid-template-columns: 1fr; } .tv-txt { padding: 18px 20px 22px; } .tv-txt h3 { font-size: 1.7rem; } }
+  @media (prefers-reduced-motion: reduce) { .topen img { transition: none; } }
 
   /* Regeneration tab */
   .pledges { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin: 26px 0 0; }
@@ -210,6 +235,16 @@
         <button type="button" data-goto="regeneration">See where they grow</button>
       </p>
     </div>
+
+    <section class="tanjore" id="tanjore-paintings" aria-labelledby="tanjore-title" hidden>
+      <div class="tanjore-head">
+        <p class="eyebrow">Tanjore paintings</p>
+        <h2 id="tanjore-title">Gods, painted in gold</h2>
+        <p class="lede">Light a lamp beside one and the gold begins to move. Tanjore painting flourished at the Maratha court of Thanjavur more than two hundred years ago. When the court fell, the Chettiar merchants became its patrons and brought its gods home to their mansions.</p>
+        <p class="lede">The method has barely changed: relief built up by hand, gold foil pressed over it, coloured stones set in, and colour laid around them. Each painting comes framed. Tap one to see it closely.</p>
+      </div>
+      <div class="tgrid" id="tgrid"></div>
+    </section>
 
     <div class="filters" id="filters" role="group" aria-label="Filter by category"></div>
     <p class="count" id="count" aria-live="polite"></p>
@@ -321,6 +356,15 @@
     <p>&copy; <span id="yr"></span> Nirvanam Ltd, Ceredigion and Chettinad. <a href="privacy.html">Privacy</a></p>
   </div>
 </footer>
+
+<!-- Painting close-up -->
+<dialog id="tview" aria-labelledby="tv-title">
+  <button type="button" class="tv-x" id="tv-close" aria-label="Close">&times;</button>
+  <div class="tv">
+    <div class="tv-pic"><img id="tv-img" alt="" width="1200" height="1500"></div>
+    <div class="tv-txt" id="tv-txt"></div>
+  </div>
+</dialog>
 
 <!-- Register-interest dialog -->
 <dialog id="dlg" aria-labelledby="dlg-title">

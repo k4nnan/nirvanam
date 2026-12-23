@@ -34,13 +34,186 @@
               check with the forwarder before you list a rosewood piece.
   Everything else is optional: leave out any line you do not have yet.
 
-  THE LIST STARTS EMPTY, so the page shows "The first pieces are being chosen now".
+  Until a piece outside "Tanjore paintings" is added, the page also shows
+  "The first pieces are being chosen now".
   The three example blocks below are switched off. To add your first piece, copy one
   example and paste it on the line marked PASTE PIECES HERE, then change the details.
 */
 window.NIRVANAM_ITEMS = [
 
   // PASTE PIECES HERE
+
+  /* ---------- TANJORE PAINTINGS ----------
+     Anything with category "Tanjore paintings" appears in its own gallery on the shop page.
+     Add these lines to a painting as you confirm them:
+       period: "...",  dimensions: "H 00 x W 00 cm (framed)",  material: "...",  price: { gbp: 0, eur: 0, usd: 0 },
+     Each photo has a small copy for the gallery with -sm before .jpg (name.jpg and name-sm.jpg). */
+  {
+    id: "tanjore-ganesha-throne",
+    title: "Ganesha Enthroned",
+    category: "Tanjore paintings",
+    status: "sourcing",
+    description: "The remover of obstacles on a jewelled throne, sweet in hand, his mouse waiting at his feet.",
+    photos: ["shop/images/tanjore/ganesha-throne.jpg"]
+  },
+  {
+    id: "tanjore-krishna-swing",
+    title: "Krishna on the Swing",
+    category: "Tanjore paintings",
+    status: "sourcing",
+    description: "A butter pot under one arm, a parrot beside him and a swing hung on golden chains.",
+    photos: ["shop/images/tanjore/krishna-swing.jpg"]
+  },
+  {
+    id: "tanjore-gajalakshmi-gold",
+    title: "Gajalakshmi in Gold",
+    category: "Tanjore paintings",
+    status: "sourcing",
+    description: "The goddess of good fortune in a robe of gold, flanked by two white elephants.",
+    photos: ["shop/images/tanjore/gajalakshmi-gold.jpg"]
+  },
+  {
+    id: "tanjore-nataraja",
+    title: "Nataraja, Lord of the Dance",
+    category: "Tanjore paintings",
+    status: "sourcing",
+    condition: "Fine scratches visible at upper right.",
+    description: "Shiva dancing in a ring of flame, one foot raised, the dwarf of ignorance beneath the other.",
+    photos: ["shop/images/tanjore/nataraja.jpg"]
+  },
+  {
+    id: "tanjore-krishna-consorts",
+    title: "Krishna with Two Consorts",
+    category: "Tanjore paintings",
+    status: "sourcing",
+    description: "Krishna stands with an arm around each companion, under a swagged green canopy.",
+    photos: ["shop/images/tanjore/krishna-consorts.jpg"]
+  },
+  {
+    id: "tanjore-murugan",
+    title: "Murugan with the Vel",
+    category: "Tanjore paintings",
+    status: "sourcing",
+    description: "The Tamil god of war and wisdom with his spear, garlanded beneath a yali arch and hanging lamps.",
+    photos: ["shop/images/tanjore/murugan.jpg"]
+  },
+  {
+    id: "tanjore-lakshmi-blue",
+    title: "Lakshmi on Midnight Blue",
+    category: "Tanjore paintings",
+    status: "sourcing",
+    description: "Seated on a lotus, a lotus in each raised hand, gold coins falling from her palm.",
+    photos: ["shop/images/tanjore/lakshmi-blue.jpg"]
+  },
+  {
+    id: "tanjore-ganesha-lotus",
+    title: "Ganesha on the Lotus",
+    category: "Tanjore paintings",
+    status: "sourcing",
+    description: "Amber-skinned and calm, seated on an open lotus inside a halo of gold.",
+    photos: ["shop/images/tanjore/ganesha-lotus.jpg"]
+  },
+  {
+    id: "tanjore-padmavathi",
+    title: "The Garlanded Goddess",
+    category: "Tanjore paintings",
+    status: "sourcing",
+    description: "A temple goddess dressed for worship, deep in jasmine and roses beneath a gilded arch.",
+    photos: ["shop/images/tanjore/padmavathi.jpg"]
+  },
+  {
+    id: "tanjore-krishna-radha",
+    title: "Krishna and Radha with Parrots",
+    category: "Tanjore paintings",
+    status: "sourcing",
+    condition: "Wear to the dark ground at lower right.",
+    description: "A lotus, two green parrots and a shared glance against bright vermilion.",
+    photos: ["shop/images/tanjore/krishna-radha.jpg"]
+  },
+  {
+    id: "tanjore-dakshinamurthy",
+    title: "Dakshinamurthy, the Silent Teacher",
+    category: "Tanjore paintings",
+    status: "sourcing",
+    description: "Shiva as teacher beneath the banyan tree, with sages at his side and Nandi at his feet.",
+    photos: ["shop/images/tanjore/dakshinamurthy.jpg"]
+  },
+  {
+    id: "tanjore-nataraja-sivakami",
+    title: "Nataraja and Sivakami",
+    category: "Tanjore paintings",
+    status: "sourcing",
+    condition: "Round stain in the blue ground and wear to the offerings along the base.",
+    description: "The dancer and his consort under a scalloped arch set with red and green stones.",
+    photos: ["shop/images/tanjore/nataraja-sivakami.jpg"]
+  },
+  {
+    id: "tanjore-gajalakshmi-rust",
+    title: "Gajalakshmi in Russet",
+    category: "Tanjore paintings",
+    status: "sourcing",
+    description: "Lakshmi in a russet and gold sari, with elephants raising their trunks in blessing.",
+    photos: ["shop/images/tanjore/gajalakshmi-rust.jpg"]
+  },
+  {
+    id: "tanjore-yashoda",
+    title: "Yashoda and the Infant Krishna",
+    category: "Tanjore paintings",
+    status: "sourcing",
+    description: "A mother, a restless child and a handful of butter. The tenderest scene in the tradition.",
+    photos: ["shop/images/tanjore/yashoda.jpg"]
+  },
+  {
+    id: "tanjore-ganesha-mouse",
+    title: "Ganesha Riding the Mouse",
+    category: "Tanjore paintings",
+    status: "sourcing",
+    condition: "Small pale mark at lower right.",
+    description: "Ganesha astride Mushika, his mouse, wearing its own gold necklaces and anklets.",
+    photos: ["shop/images/tanjore/ganesha-mouse.jpg"]
+  },
+  {
+    id: "tanjore-krishna-court",
+    title: "Krishna with Attendants",
+    category: "Tanjore paintings",
+    status: "sourcing",
+    description: "Krishna at rest on a bolster, one attendant with a fan and a bowl of butter at his feet.",
+    photos: ["shop/images/tanjore/krishna-court.jpg"]
+  },
+  {
+    id: "tanjore-lakshmi-red",
+    title: "Lakshmi on Vermilion",
+    category: "Tanjore paintings",
+    status: "sourcing",
+    description: "Green and gold silk, two pink lotuses and a pot overflowing with coins.",
+    photos: ["shop/images/tanjore/lakshmi-red.jpg"]
+  },
+  {
+    id: "tanjore-karpaga",
+    title: "Ganesha in Temple Gold",
+    category: "Tanjore paintings",
+    status: "sourcing",
+    condition: "Small loss to the gold at the top right corner.",
+    description: "Ganesha as he appears in the shrine: clad in gold, draped in white cloth and hung with garlands.",
+    photos: ["shop/images/tanjore/karpaga.jpg"]
+  },
+  {
+    id: "tanjore-kamadhenu",
+    title: "Kamadhenu, the Wish-Giving Cow",
+    category: "Tanjore paintings",
+    status: "sourcing",
+    condition: "Small paint losses in the blue ground.",
+    description: "The winged cow who grants every wish, with her calf and a bearded sage beneath a tree.",
+    photos: ["shop/images/tanjore/kamadhenu.jpg"]
+  },
+  {
+    id: "tanjore-gajalakshmi-red",
+    title: "Gajalakshmi with Elephants",
+    category: "Tanjore paintings",
+    status: "sourcing",
+    description: "A wide format: Lakshmi between two garland-bearing elephants, in a border of coloured stones.",
+    photos: ["shop/images/tanjore/gajalakshmi-red.jpg"]
+  },
 
   /* ---------- EXAMPLES (switched off: everything between here and END EXAMPLES is ignored) ----------
   {

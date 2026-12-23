@@ -14,7 +14,10 @@
     { key: "usd", sym: "$", where: "to the USA" }
   ];
 
-  var items = Array.isArray(window.NIRVANAM_ITEMS) ? window.NIRVANAM_ITEMS : [];
+  var TANJORE = "Tanjore paintings";   // this category gets its own gallery
+  var allItems = Array.isArray(window.NIRVANAM_ITEMS) ? window.NIRVANAM_ITEMS : [];
+  var paintings = allItems.filter(function (i) { return i.category === TANJORE; });
+  var items = allItems.filter(function (i) { return i.category !== TANJORE; });
   var impact = window.NIRVANAM_IMPACT || {};
   var $ = function (id) { return document.getElementById(id); };
   var grid = $("grid"), filters = $("filters"), countEl = $("count"), emptyEl = $("empty");
@@ -108,6 +111,24 @@
     return box;
   }
 
+  function buildSpecs(item) {
+    var specs = el("dl", { class: "specs" });
+    [["Period", item.period], ["Material", item.material], ["Size", item.dimensions], ["Condition", item.condition]]
+      .forEach(function (p) { if (p[1]) { specs.appendChild(el("dt", { text: p[0] })); specs.appendChild(el("dd", { text: p[1] })); } });
+    return specs;
+  }
+
+  function buildShare(item) {
+    var share = el("button", { type: "button", class: "share", text: "Copy link to this piece" });
+    share.addEventListener("click", function () {
+      var url = location.origin + location.pathname + "#" + item.id;
+      (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject())
+        .then(function () { share.textContent = "Link copied"; })
+        .catch(function () { location.hash = item.id; share.textContent = "Link is in the address bar"; });
+    });
+    return share;
+  }
+
   function buildCard(item) {
     var photos = Array.isArray(item.photos) ? item.photos.filter(Boolean) : [];
     var photo = el("div", { class: "photo" });
@@ -142,21 +163,13 @@
       });
     }
 
-    var specs = el("dl", { class: "specs" });
-    [["Period", item.period], ["Material", item.material], ["Size", item.dimensions], ["Condition", item.condition]]
-      .forEach(function (p) { if (p[1]) { specs.appendChild(el("dt", { text: p[0] })); specs.appendChild(el("dd", { text: p[1] })); } });
+    var specs = buildSpecs(item);
 
     var reserved = item.status === "reserved";
     var btn = el("button", { type: "button", class: "btn", text: reserved ? "Join the waiting list" : "Register interest" });
     btn.addEventListener("click", function () { openDialog(item); });
 
-    var share = el("button", { type: "button", class: "share", text: "Copy link to this piece" });
-    share.addEventListener("click", function () {
-      var url = location.origin + location.pathname + "#" + item.id;
-      (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject())
-        .then(function () { share.textContent = "Link copied"; })
-        .catch(function () { location.hash = item.id; share.textContent = "Link is in the address bar"; });
-    });
+    var share = buildShare(item);
 
     return el("article", { class: "card", id: item.id }, [
       photo, thumbs,
@@ -193,6 +206,44 @@
         render();
       });
       filters.appendChild(b);
+    });
+  }
+
+  /* ---------------- Tanjore paintings ---------------- */
+  var tview = $("tview");
+  function closeView() { if (tview.close) tview.close(); else tview.removeAttribute("open"); }
+  function openView(item) {
+    var img = $("tv-img"), txt = $("tv-txt"), specs = buildSpecs(item);
+    img.src = item.photos[0]; img.alt = item.title + ", Tanjore painting";
+    txt.textContent = "";
+    var btn = el("button", { type: "button", class: "btn", text: item.status === "reserved" ? "Join the waiting list" : "Register interest" });
+    btn.addEventListener("click", function () { closeView(); openDialog(item); });
+    [el("p", { class: "cat", text: "Tanjore painting" + (item.status === "reserved" ? ", reserved" : "") }),
+      el("h3", { id: "tv-title", text: item.title }),
+      item.description ? el("p", { class: "desc", text: item.description }) : null,
+      specs.children.length ? specs : null, buildPrice(item), buildShare(item), btn
+    ].forEach(function (n) { if (n) txt.appendChild(n); });
+    if (tview.showModal) tview.showModal(); else tview.setAttribute("open", "");
+    tview.scrollTop = 0;
+  }
+  $("tv-close").addEventListener("click", closeView);
+  tview.addEventListener("click", function (e) { if (e.target === tview) closeView(); });
+
+  function renderPaintings() {
+    paintings = paintings.filter(function (i) { return Array.isArray(i.photos) && i.photos[0]; });
+    $("tanjore-paintings").hidden = !paintings.length;
+    paintings.forEach(function (item) {
+      var img = el("img", { src: item.photos[0].replace(/\.jpg$/, "-sm.jpg"), alt: item.title + ", Tanjore painting", loading: "lazy", decoding: "async", width: "600", height: "750" });
+      img.addEventListener("error", function () { if (img.getAttribute("src") !== item.photos[0]) img.src = item.photos[0]; });
+      var p = item.price || {}, c = CURRENCY.filter(function (x) { return num(p[x.key]); })[0];
+      var meta = [item.status === "reserved" ? "Reserved" : "", item.dimensions || "", c ? c.sym + fmt(p[c.key]) + " " + c.where : ""].filter(Boolean).join(" · ");
+      var b = el("button", { type: "button", class: "topen", "aria-haspopup": "dialog" }, [
+        el("span", { class: "pic" }, [img]),
+        el("span", { class: "tname", text: item.title }),
+        meta ? el("span", { class: "tmeta", text: meta }) : null
+      ]);
+      b.addEventListener("click", function () { openView(item); });
+      $("tgrid").appendChild(el("article", { class: "tcard", id: item.id }, [b]));
     });
   }
 
@@ -252,6 +303,7 @@
       });
   });
 
+  renderPaintings();
   renderFilters();
   render();
 
@@ -264,7 +316,9 @@
       showTab("collection", { scroll: fromMenu });
     } else {
       var linked = document.getElementById(hash);
-      if (linked && linked.classList.contains("card")) {
+      if (linked && linked.id === "tanjore-paintings") {
+        showTab("collection"); linked.scrollIntoView({ block: "start" });
+      } else if (linked && (linked.classList.contains("card") || linked.classList.contains("tcard"))) {
         showTab("collection");
         linked.classList.add("is-linked"); linked.scrollIntoView({ block: "start" });
       }
