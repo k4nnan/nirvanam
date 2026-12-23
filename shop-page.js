@@ -237,6 +237,7 @@
   function renderPaintings() {
     paintings = paintings.filter(function (i) { return Array.isArray(i.photos) && i.photos[0]; });
     $("tanjore-paintings").hidden = !paintings.length;
+    $("tgrid").textContent = "";   // replaces the plain copy that is there for search engines
     paintings.forEach(function (item) {
       var img = el("img", { src: item.photos[0].replace(/\.jpg$/, "-sm.jpg"), alt: item.title + ", Tanjore painting", loading: "lazy", decoding: "async", width: "600", height: "750" });
       img.addEventListener("error", function () { if (img.getAttribute("src") !== item.photos[0]) img.src = item.photos[0]; });
