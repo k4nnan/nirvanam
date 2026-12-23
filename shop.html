@@ -129,6 +129,12 @@
   .tgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px 20px; padding: 24px 0 48px; }
   @media (max-width: 960px) { .tgrid { grid-template-columns: repeat(3, 1fr); } }
   @media (max-width: 680px) { .tgrid { grid-template-columns: repeat(2, 1fr); gap: 22px 12px; } }
+  .toffer { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px 20px; margin: 26px 0 8px; }
+  .toffer div { border-top: 2px solid var(--ochre); padding-top: 10px; }
+  .toffer dt { font-family: var(--display); font-size: 1.35rem; line-height: 1.15; }
+  .toffer dd { margin: 4px 0 0; font-size: .92rem; line-height: 1.45; color: var(--muted); }
+  .toffer button { font: inherit; color: var(--accent); background: none; border: 0; padding: 0; text-align: left; text-decoration: underline; cursor: pointer; }
+  @media (max-width: 680px) { .toffer { grid-template-columns: repeat(2, 1fr); gap: 18px 14px; } }
   .tcard { scroll-margin-top: 64px; }
   .topen { font: inherit; color: inherit; text-align: left; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
   .topen .pic { display: block; position: relative; aspect-ratio: 4 / 5; background: #F3EEE2; border-radius: var(--radius); overflow: hidden; }
@@ -241,8 +247,15 @@
         <p class="eyebrow">Tanjore paintings</p>
         <h2 id="tanjore-title">Gods, painted in gold</h2>
         <p class="lede">Light a lamp beside one and the gold begins to move. Tanjore painting flourished at the Maratha court of Thanjavur more than two hundred years ago. When the court fell, the Chettiar merchants became its patrons and brought its gods home to their mansions.</p>
-        <p class="lede">The method has barely changed: relief built up by hand, gold foil pressed over it, coloured stones set in, and colour laid around them. Each painting comes framed. Tap one to see it closely.</p>
+        <p class="lede">The method has barely changed: relief built up by hand, stones set in, gold laid over, and colour painted around them. Choose a design below and we have it made for you.</p>
       </div>
+      <dl class="toffer">
+        <div><dt>Gold paint</dt><dd>Our standard finish.</dd></div>
+        <div><dt>Gold leaf</dt><dd>The traditional finish, at a premium.</dd></div>
+        <div><dt>8 to 12 weeks</dt><dd>Lead time for delivery.</dd></div>
+        <div><dt>Your own design</dt><dd>Another deity, size or colour, by quote. <button type="button" id="tcustom">Request a custom painting</button></dd></div>
+      </dl>
+      <div class="filters" id="tfilters" role="group" aria-label="Filter paintings by subject"></div>
       <div class="tgrid" id="tgrid"></div>
     </section>
 
@@ -398,8 +411,16 @@
           <option>Elsewhere</option>
         </select>
       </div>
+      <div class="field" id="finish-field" hidden>
+        <label for="f-finish">Gold finish</label>
+        <select id="f-finish" name="finish">
+          <option>Gold paint (standard)</option>
+          <option>Gold leaf (premium)</option>
+          <option>Not sure yet, quote for both</option>
+        </select>
+      </div>
       <div class="field">
-        <label for="f-note">Anything we should know? <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
+        <label for="f-note"><span id="note-label">Anything we should know?</span> <span id="note-opt" style="font-weight:400;color:var(--muted)">(optional)</span></label>
         <textarea id="f-note" name="note" maxlength="600"></textarea>
       </div>
       <div class="hp" aria-hidden="true">
@@ -408,7 +429,7 @@
       </div>
       <label class="consent">
         <input type="checkbox" id="f-consent" name="consent" value="yes" required>
-        <span>Email me about this piece when it is ready to ship. I can ask to be removed at any time.</span>
+        <span><span id="consent-what">Email me about this piece when it is ready to ship.</span> I can ask to be removed at any time.</span>
       </label>
       <div class="row">
         <button type="button" class="btn ghost" id="cancel">Cancel</button>
@@ -416,7 +437,7 @@
       </div>
     </form>
     <div class="done" id="done" hidden>
-      <h3>You are on the list</h3>
+      <h3 id="done-title">You are on the list</h3>
       <p id="done-text"></p>
       <button type="button" class="btn" id="close">Back to the collection</button>
     </div>

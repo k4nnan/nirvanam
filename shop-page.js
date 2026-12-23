@@ -216,12 +216,15 @@
     var img = $("tv-img"), txt = $("tv-txt"), specs = buildSpecs(item);
     img.src = item.photos[0]; img.alt = item.title + ", Tanjore painting";
     txt.textContent = "";
-    var btn = el("button", { type: "button", class: "btn", text: item.status === "reserved" ? "Join the waiting list" : "Register interest" });
+    var btn = el("button", { type: "button", class: "btn", text: "Request a quote" });
+    [["Finish", "Gold paint as standard, or gold leaf at a premium"], ["Delivery", "8 to 12 weeks"]].forEach(function (p) {
+      specs.appendChild(el("dt", { text: p[0] })); specs.appendChild(el("dd", { text: p[1] }));
+    });
     btn.addEventListener("click", function () { closeView(); openDialog(item); });
-    [el("p", { class: "cat", text: "Tanjore painting" + (item.status === "reserved" ? ", reserved" : "") }),
+    [el("p", { class: "cat", text: "Tanjore painting, made to order" }),
       el("h3", { id: "tv-title", text: item.title }),
       item.description ? el("p", { class: "desc", text: item.description }) : null,
-      specs.children.length ? specs : null, buildPrice(item), buildShare(item), btn
+      specs, item.price ? buildPrice(item) : null, buildShare(item), btn
     ].forEach(function (n) { if (n) txt.appendChild(n); });
     if (tview.showModal) tview.showModal(); else tview.setAttribute("open", "");
     tview.scrollTop = 0;
@@ -236,28 +239,54 @@
       var img = el("img", { src: item.photos[0].replace(/\.jpg$/, "-sm.jpg"), alt: item.title + ", Tanjore painting", loading: "lazy", decoding: "async", width: "600", height: "750" });
       img.addEventListener("error", function () { if (img.getAttribute("src") !== item.photos[0]) img.src = item.photos[0]; });
       var p = item.price || {}, c = CURRENCY.filter(function (x) { return num(p[x.key]); })[0];
-      var meta = [item.status === "reserved" ? "Reserved" : "", item.dimensions || "", c ? c.sym + fmt(p[c.key]) + " " + c.where : ""].filter(Boolean).join(" · ");
+      var meta = [item.dimensions || "", c ? c.sym + fmt(p[c.key]) + " " + c.where : ""].filter(Boolean).join(" · ");
       var b = el("button", { type: "button", class: "topen", "aria-haspopup": "dialog" }, [
         el("span", { class: "pic" }, [img]),
         el("span", { class: "tname", text: item.title }),
         meta ? el("span", { class: "tmeta", text: meta }) : null
       ]);
       b.addEventListener("click", function () { openView(item); });
-      $("tgrid").appendChild(el("article", { class: "tcard", id: item.id }, [b]));
+      var card = el("article", { class: "tcard", id: item.id }, [b]);
+      card.nvSubject = item.subject || "Other subjects";
+      $("tgrid").appendChild(card);
+    });
+    var bar = $("tfilters"), subjects = ["All"];
+    ["Ganesha", "Krishna", "Lakshmi", "Shiva", "Vishnu", "Murugan"].concat(paintings.map(function (i) { return i.subject || "Other subjects"; }))
+      .forEach(function (s) { if (subjects.indexOf(s) < 0 && s !== "Other subjects" && paintings.some(function (i) { return i.subject === s; })) subjects.push(s); });
+    if (paintings.some(function (i) { return !i.subject || i.subject === "Other subjects"; })) subjects.push("Other subjects");
+    subjects.forEach(function (s) {
+      var chip = el("button", { type: "button", class: "chip", "aria-pressed": s === "All" ? "true" : "false", text: s });
+      chip.addEventListener("click", function () {
+        bar.querySelectorAll(".chip").forEach(function (x) { x.setAttribute("aria-pressed", x === chip ? "true" : "false"); });
+        $("tgrid").querySelectorAll(".tcard").forEach(function (c) { c.hidden = s !== "All" && c.nvSubject !== s; });
+      });
+      bar.appendChild(chip);
+    });
+    $("tcustom").addEventListener("click", function () {
+      openDialog({ id: "tanjore-custom", title: "Custom Tanjore painting", category: TANJORE, custom: true });
     });
   }
 
   /* ---------------- Register-interest form ---------------- */
+  var quote = false, sendLabel = "Register interest";
   function openDialog(item) {
     current = item;
+    quote = item.category === TANJORE;
+    sendLabel = quote ? "Send request" : "Register interest";
+    $("dlg-title").textContent = quote ? "Request a quote" : "Register interest";
+    $("done-title").textContent = quote ? "Request sent" : "You are on the list";
+    $("finish-field").hidden = !quote;
+    $("note-label").textContent = item.custom ? "Which deity or scene, and what size?" : quote ? "Size, colours or changes you would like" : "Anything we should know?";
+    $("note-opt").hidden = !!item.custom;
+    $("consent-what").textContent = quote ? "Email me a quote and updates about this painting." : "Email me about this piece when it is ready to ship.";
     form.hidden = false; doneEl.hidden = true; errEl.hidden = true;
     $("dlg-for").textContent = item.title;
-    submitBtn.disabled = false; submitBtn.textContent = "Register interest";
+    submitBtn.disabled = false; submitBtn.textContent = sendLabel;
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
     $("f-name").focus();
   }
   function closeDialog() { if (dlg.close) dlg.close(); else dlg.removeAttribute("open"); }
-  function fail(msg) { errEl.textContent = msg; errEl.hidden = false; submitBtn.disabled = false; submitBtn.textContent = "Register interest"; }
+  function fail(msg) { errEl.textContent = msg; errEl.hidden = false; submitBtn.disabled = false; submitBtn.textContent = sendLabel; }
 
   $("cancel").addEventListener("click", closeDialog);
   $("close").addEventListener("click", closeDialog);
@@ -272,6 +301,7 @@
     if (!name) return fail("Please add your name.");
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return fail("Please check your email address.");
     if (!country) return fail("Please choose where the piece would be delivered.");
+    if (current.custom && !form.elements["note"].value.trim()) return fail("Please tell us what you would like painted.");
     if (!form.elements["consent"].checked) return fail("Please tick the box so we can email you about this piece.");
     if (SHEET_ENDPOINT.indexOf("https://") !== 0) return fail("The form is not connected yet. Please email " + CONTACT_EMAIL + ".");
 
@@ -279,7 +309,7 @@
     var data = new URLSearchParams({
       lead_id: leadId,
       item_id: current.id, item_title: current.title, name: name, email: email, country: country,
-      note: form.elements["note"].value.trim(), consent: "yes", website: form.elements["website"].value,
+      note: (quote ? "Gold finish: " + form.elements["finish"].value + ". " : "") + form.elements["note"].value.trim(), consent: "yes", website: form.elements["website"].value,
       page: location.origin + location.pathname, referrer: document.referrer.slice(0, 200),
       utm_source: utm.utm_source || "", utm_medium: utm.utm_medium || "",
       utm_campaign: utm.utm_campaign || "", utm_content: utm.utm_content || "",
@@ -292,7 +322,8 @@
       .then(function (out) {
         if (!out || !out.ok) throw new Error((out && out.error) || "failed");
         form.hidden = true; doneEl.hidden = false;
-        $("done-text").textContent = "Thank you, " + name.split(" ")[0] + ". We will email " + email + " as soon as the " + current.title + " is ready to ship.";
+        $("done-text").textContent = "Thank you, " + name.split(" ")[0] + ". We will email " + email + (quote ? " with a quote for your painting." : " as soon as the " + current.title + " is ready to ship.");
+        if (quote) $("done-text").textContent += " Delivery takes 8 to 12 weeks.";
         form.reset();
         var leadData = { item_id: current.id, item_name: current.title, country: country, lead_id: leadId };
         if (window.nvAnalytics) window.nvAnalytics.event("generate_lead", leadData);
