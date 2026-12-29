@@ -38,6 +38,7 @@ var VARIANTS = {
 var vKey = param("v"), variant = VARIANTS[vKey] ? vKey : "design";
 if (VARIANTS[vKey]) {
   document.getElementById("h1").textContent = VARIANTS[vKey].h1;
+  document.getElementById("tl").hidden = true; /* test headlines run without the tagline */
   document.getElementById("ld").textContent = VARIANTS[vKey].ld;
 }
 
