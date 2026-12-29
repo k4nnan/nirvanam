@@ -30,7 +30,7 @@
   var SOCIAL = [
     { label: "Instagram", href: "https://www.instagram.com/nirvanam_studio/" },
     { label: "Pinterest", href: "https://pin.it/3PfJGmDCC" },
-    { label: "Films", href: "https://youtube.com/@nirvanam_quests" }
+    { label: "Films", href: "https://youtube.com/@nirvanam_collective" }
   ];
 
   /* ---------- nothing below needs editing ---------- */
